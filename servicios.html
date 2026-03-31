@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicios – Autogek Canarias</title>
+  <meta name="description" content="Todos los servicios del taller mecánico Autogek Canarias: mecánica rápida, diagnosis electrónica, frenos, neumáticos, revisión pre-ITV y más. Sur de Tenerife." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-primary: #E31E24;
+      --color-primary-dark: #b51519;
+      --color-secondary: #1E3A8A;
+      --color-dark: #080808;
+      --color-dark-2: #111111;
+      --color-dark-3: #1a1a1a;
+      --color-border: #2a2a2a;
+      --color-text: #d0d0d0;
+      --color-text-muted: #888;
+      --color-white: #ffffff;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Outfit', sans-serif;
+      --transition: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--color-dark); color: var(--color-text); line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* HEADER */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(8,8,8,0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .header-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 24px;
+      height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .logo { height: 48px; width: auto; flex-shrink: 0; }
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav a {
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--color-text-muted);
+      padding: 8px 14px; border-radius: 4px; transition: color var(--transition);
+    }
+    nav a:hover, nav a.active { color: var(--color-white); }
+    .header-phone {
+      font-size: 0.9rem; font-weight: 600; color: var(--color-white);
+      background: var(--color-primary); padding: 10px 20px; border-radius: 6px;
+      transition: background var(--transition); flex-shrink: 0;
+    }
+    .header-phone:hover { background: var(--color-primary-dark); }
+    .menu-toggle {
+      display: none; background: none; border: none; cursor: pointer;
+      padding: 4px; flex-direction: column; gap: 5px;
+    }
+    .menu-toggle span { display: block; width: 24px; height: 2px; background: var(--color-white); border-radius: 2px; }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 160px 24px 80px;
+      background: var(--color-dark-2);
+      border-bottom: 1px solid var(--color-border);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 40%; height: 100%;
+      background: linear-gradient(135deg, transparent 0%, rgba(227,30,36,0.05) 100%);
+    }
+    .page-hero-inner { max-width: 1280px; margin: 0 auto; }
+    .page-label {
+      display: inline-block; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--color-primary); margin-bottom: 16px;
+    }
+    .page-title {
+      font-family: var(--font-display); font-size: clamp(3rem, 7vw, 6rem);
+      color: var(--color-white); line-height: 1; letter-spacing: 0.02em; margin-bottom: 20px;
+    }
+    .page-sub { font-size: 1.05rem; color: var(--color-text-muted); max-width: 560px; line-height: 1.8; }
+
+    /* CONTENT */
+    .container { max-width: 1280px; margin: 0 auto; }
+    section { padding: 100px 24px; }
+
+    .section-label {
+      display: inline-block; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--color-primary); margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 4rem);
+      color: var(--color-white); line-height: 1; letter-spacing: 0.02em; margin-bottom: 20px;
+    }
+
+    /* SERVICES LIST */
+    .services-list { background: var(--color-dark); }
+
+    .service-block {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 0;
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .service-block:hover {
+      border-color: rgba(227,30,36,0.4);
+      transform: translateX(4px);
+    }
+    .service-block-num {
+      background: var(--color-primary);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1.8rem;
+      color: var(--color-white); flex-shrink: 0;
+    }
+    .service-block-body {
+      background: var(--color-dark-2);
+      padding: 32px 40px;
+    }
+    .service-block-body h3 {
+      font-size: 1.2rem; font-weight: 700; color: var(--color-white); margin-bottom: 10px;
+    }
+    .service-block-body p {
+      font-size: 0.92rem; color: var(--color-text-muted); line-height: 1.7;
+    }
+    .service-tags {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px;
+    }
+    .tag {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; background: rgba(227,30,36,0.1);
+      color: var(--color-primary); border: 1px solid rgba(227,30,36,0.25);
+      padding: 4px 10px; border-radius: 4px;
+    }
+
+    /* CTA */
+    .cta-section {
+      background: var(--color-primary);
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--color-white); margin-bottom: 16px;
+    }
+    .cta-section p { font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 36px; }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--color-white); color: var(--color-primary);
+      font-family: var(--font-body); font-size: 0.9rem; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 16px 36px; border-radius: 6px; transition: all var(--transition);
+    }
+    .btn-white:hover { background: var(--color-dark); color: var(--color-white); }
+
+    /* FOOTER */
+    footer { background: var(--color-dark-2); border-top: 1px solid var(--color-border); padding: 60px 24px 32px; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-logo { height: 44px; width: auto; margin-bottom: 16px; }
+    .footer-brand p { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.7; max-width: 280px; }
+    .footer-col h4 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-white); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { font-size: 0.875rem; color: var(--color-text-muted); transition: color var(--transition); }
+    .footer-col a:hover { color: var(--color-primary); }
+    .footer-contact-item { font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: 10px; line-height: 1.5; }
+    .footer-social { display: flex; gap: 12px; margin-top: 16px; }
+    .social-link {
+      width: 38px; height: 38px; background: var(--color-dark-3);
+      border: 1px solid var(--color-border); border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; color: var(--color-text-muted); transition: all var(--transition);
+    }
+    .social-link:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .footer-bottom { border-top: 1px solid var(--color-border); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 0.8rem; color: var(--color-text-muted); }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      nav.open { display: flex; flex-direction: column; position: fixed; top: 72px; left: 0; right: 0; background: var(--color-dark-2); border-bottom: 1px solid var(--color-border); padding: 16px 24px; gap: 4px; }
+      .menu-toggle { display: flex; }
+      .header-phone { font-size: 0.8rem; padding: 8px 14px; }
+      .service-block { grid-template-columns: 60px 1fr; }
+      .service-block-body { padding: 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html"><img src="logo.webp" alt="Autogek Canarias" class="logo" /></a>
+      <nav id="main-nav">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html" class="active">Servicios</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <a href="tel:+34608875066" class="header-phone">608 87 50 66</a>
+      <button class="menu-toggle" id="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="page-label">Lo que hacemos</span>
+      <h1 class="page-title">NUESTROS<br />SERVICIOS</h1>
+      <p class="page-sub">Todo lo que tu vehículo necesita, bajo un mismo techo. Mecánica rápida y sin cita previa en el sur de Tenerife.</p>
+    </div>
+  </div>
+
+  <section class="services-list">
+    <div class="container">
+      <div class="service-block">
+        <div class="service-block-num">01</div>
+        <div class="service-block-body">
+          <h3>Mecánica rápida</h3>
+          <p>Reparaciones ágiles y eficientes sin necesidad de esperar días para tu cita. Atendemos con inmediatez para que no pierdas tiempo ni movilidad. Desde pequeñas averías hasta revisiones completas del vehículo.</p>
+          <div class="service-tags">
+            <span class="tag">Sin cita previa</span>
+            <span class="tag">Rápido</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <div class="service-block-num">02</div>
+        <div class="service-block-body">
+          <h3>Cambio de aceite y filtros</h3>
+          <p>El mantenimiento más importante para la salud de tu motor. Utilizamos aceites homologados por el fabricante y filtros de calidad. Un servicio rápido que marca la diferencia en el largo plazo.</p>
+          <div class="service-tags">
+            <span class="tag">Mantenimiento</span>
+            <span class="tag">Motor</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <div class="service-block-num">03</div>
+        <div class="service-block-body">
+          <h3>Diagnosis electrónica</h3>
+          <p>Conectamos tu vehículo a equipos de diagnosis profesionales para leer todos los códigos de error del sistema. Identificamos el problema desde la raíz antes de empezar a trabajar, ahorrándote tiempo y dinero.</p>
+          <div class="service-tags">
+            <span class="tag">Electrónica</span>
+            <span class="tag">Diagnóstico</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <div class="service-block-num">04</div>
+        <div class="service-block-body">
+          <h3>Revisión pre-ITV</h3>
+          <p>Preparamos tu vehículo para que supere la Inspección Técnica de Vehículos sin sorpresas. Revisamos todos los puntos críticos que evalúa la ITV y solucionamos cualquier incidencia antes de que llegues a la estación.</p>
+          <div class="service-tags">
+            <span class="tag">ITV</span>
+            <span class="tag">Seguridad</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <div class="service-block-num">05</div>
+        <div class="service-block-body">
+          <h3>Sustitución de frenos</h3>
+          <p>Revisión y cambio de pastillas, discos y líquido de frenos. Tu seguridad al volante depende de un sistema de frenado en perfecto estado. Trabajamos con piezas de calidad para garantizar la máxima eficacia.</p>
+          <div class="service-tags">
+            <span class="tag">Seguridad</span>
+            <span class="tag">Frenos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <div class="service-block-num">06</div>
+        <div class="service-block-body">
+          <h3>Revisión y cambio de neumáticos</h3>
+          <p>Comprobamos el estado, presión y desgaste de tus neumáticos. Si es necesario, realizamos el cambio y equilibrado para garantizar una conducción segura y un consumo de combustible óptimo.</p>
+          <div class="service-tags">
+            <span class="tag">Neumáticos</span>
+            <span class="tag">Seguridad</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <div class="service-block-num">07</div>
+        <div class="service-block-body">
+          <h3>Revisiones exprés y mantenimiento general</h3>
+          <p>¿Quieres saber cómo está tu coche? Realizamos revisiones generales rápidas para detectar cualquier problema antes de que se convierta en una avería costosa. Ideal para revisiones periódicas o antes de un viaje largo.</p>
+          <div class="service-tags">
+            <span class="tag">Mantenimiento</span>
+            <span class="tag">Prevención</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <div class="service-block-num">08</div>
+        <div class="service-block-body">
+          <h3>Reparaciones rápidas</h3>
+          <p>Averías del día a día resueltas con rapidez y profesionalidad. Desde pequeños problemas eléctricos hasta reparaciones mecánicas puntuales, nuestro equipo está listo para darte una solución ágil.</p>
+          <div class="service-tags">
+            <span class="tag">Urgente</span>
+            <span class="tag">Todo tipo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-section">
+    <div class="container">
+      <h2>¿NECESITAS ALGUNO DE ESTOS SERVICIOS?</h2>
+      <p>Llámanos, escríbenos por WhatsApp o pásate directamente por el taller. Sin cita previa.</p>
+      <a href="contacto.html" class="btn-white">Pedir presupuesto gratis</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="logo.webp" alt="Autogek Canarias" class="footer-logo" />
+          <p>Tu taller mecánico de confianza en el sur de Tenerife. Mecánica rápida con honestidad y transparencia.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/profile.php?id=100094614020138" target="_blank" rel="noopener" class="social-link">f</a>
+            <a href="https://www.instagram.com/tallerautogek/" target="_blank" rel="noopener" class="social-link">ig</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="servicios.html">Mecánica rápida</a></li>
+            <li><a href="servicios.html">Diagnosis electrónica</a></li>
+            <li><a href="servicios.html">Revisión pre-ITV</a></li>
+            <li><a href="servicios.html">Frenos y neumáticos</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <p class="footer-contact-item">📍 TF-652, 84, 38632 Guargacho, Tenerife</p>
+          <p class="footer-contact-item">📞 <a href="tel:+34608875066">608 87 50 66</a></p>
+          <p class="footer-contact-item">✉️ <a href="mailto:Tallerautogekcanarias@gmail.com">Tallerautogekcanarias@gmail.com</a></p>
+          <p class="footer-contact-item">🕐 Lun–Vie: 08:00 – 17:00</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Autogek Canarias · Todos los derechos reservados</p>
+        <p>Guargacho, Sur de Tenerife</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('main-nav');
+    toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nosotros – Autogek Canarias</title>
+  <meta name="description" content="Conoce a Autogek Canarias, tu taller mecánico de confianza en el sur de Tenerife. Equipo profesional, transparencia total y trato cercano." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-primary: #E31E24;
+      --color-primary-dark: #b51519;
+      --color-secondary: #1E3A8A;
+      --color-dark: #080808;
+      --color-dark-2: #111111;
+      --color-dark-3: #1a1a1a;
+      --color-border: #2a2a2a;
+      --color-text: #d0d0d0;
+      --color-text-muted: #888;
+      --color-white: #ffffff;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Outfit', sans-serif;
+      --transition: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--color-dark); color: var(--color-text); line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* HEADER */
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(8,8,8,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--color-border); }
+    .header-inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { height: 48px; width: auto; flex-shrink: 0; }
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav a { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); padding: 8px 14px; border-radius: 4px; transition: color var(--transition); }
+    nav a:hover, nav a.active { color: var(--color-white); }
+    .header-phone { font-size: 0.9rem; font-weight: 600; color: var(--color-white); background: var(--color-primary); padding: 10px 20px; border-radius: 6px; transition: background var(--transition); flex-shrink: 0; }
+    .header-phone:hover { background: var(--color-primary-dark); }
+    .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; flex-direction: column; gap: 5px; }
+    .menu-toggle span { display: block; width: 24px; height: 2px; background: var(--color-white); border-radius: 2px; }
+
+    /* PAGE HERO */
+    .page-hero { padding: 160px 24px 80px; background: var(--color-dark-2); border-bottom: 1px solid var(--color-border); }
+    .page-hero-inner { max-width: 1280px; margin: 0 auto; }
+    .page-label { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 16px; }
+    .page-title { font-family: var(--font-display); font-size: clamp(3rem, 7vw, 6rem); color: var(--color-white); line-height: 1; letter-spacing: 0.02em; margin-bottom: 20px; }
+    .page-sub { font-size: 1.05rem; color: var(--color-text-muted); max-width: 560px; line-height: 1.8; }
+
+    /* SECTIONS */
+    .container { max-width: 1280px; margin: 0 auto; }
+    section { padding: 100px 24px; }
+
+    .section-label { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 16px; }
+    .section-title { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 4rem); color: var(--color-white); line-height: 1; letter-spacing: 0.02em; margin-bottom: 20px; }
+
+    /* STORY */
+    .story { background: var(--color-dark); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 60px; }
+    .story-text p { font-size: 1rem; color: var(--color-text); line-height: 1.9; margin-bottom: 20px; }
+    .story-text p:last-child { margin-bottom: 0; }
+    .story-highlight { border-left: 3px solid var(--color-primary); padding-left: 24px; }
+    .story-highlight p { font-size: 1.1rem; color: var(--color-white); font-style: italic; }
+    .story-visual {
+      background: var(--color-dark-3);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .story-stat { text-align: center; }
+    .story-stat-num { font-family: var(--font-display); font-size: 3.5rem; color: var(--color-primary); line-height: 1; margin-bottom: 8px; }
+    .story-stat-label { font-size: 0.85rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .story-divider { height: 1px; background: var(--color-border); }
+
+    /* VALUES */
+    .values { background: var(--color-dark-2); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .value-card { background: var(--color-dark-3); border: 1px solid var(--color-border); border-radius: 12px; padding: 40px 32px; transition: all var(--transition); }
+    .value-card:hover { border-color: rgba(227,30,36,0.4); transform: translateY(-4px); }
+    .value-icon { font-size: 2.5rem; margin-bottom: 20px; }
+    .value-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--color-white); margin-bottom: 12px; }
+    .value-card p { font-size: 0.9rem; color: var(--color-text-muted); line-height: 1.7; }
+
+    /* PROMISE */
+    .promise { background: var(--color-dark); }
+    .promise-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+    .promise-inner p { font-size: 1.05rem; color: var(--color-text); line-height: 1.9; margin-bottom: 20px; }
+    .promise-quote {
+      font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--color-white); line-height: 1.2; margin: 40px 0;
+      padding: 32px; background: var(--color-dark-2); border: 1px solid var(--color-border);
+      border-radius: 12px; border-left: 4px solid var(--color-primary);
+      text-align: left;
+    }
+
+    /* CTA */
+    .cta-section { background: var(--color-primary); padding: 80px 24px; text-align: center; }
+    .cta-section h2 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); color: var(--color-white); margin-bottom: 16px; }
+    .cta-section p { font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 36px; }
+    .btn-white { display: inline-flex; align-items: center; gap: 8px; background: var(--color-white); color: var(--color-primary); font-family: var(--font-body); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 16px 36px; border-radius: 6px; transition: all var(--transition); }
+    .btn-white:hover { background: var(--color-dark); color: var(--color-white); }
+
+    /* FOOTER */
+    footer { background: var(--color-dark-2); border-top: 1px solid var(--color-border); padding: 60px 24px 32px; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-logo { height: 44px; width: auto; margin-bottom: 16px; }
+    .footer-brand p { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.7; max-width: 280px; }
+    .footer-col h4 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-white); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { font-size: 0.875rem; color: var(--color-text-muted); transition: color var(--transition); }
+    .footer-col a:hover { color: var(--color-primary); }
+    .footer-contact-item { font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: 10px; line-height: 1.5; }
+    .footer-social { display: flex; gap: 12px; margin-top: 16px; }
+    .social-link { width: 38px; height: 38px; background: var(--color-dark-3); border: 1px solid var(--color-border); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; color: var(--color-text-muted); transition: all var(--transition); }
+    .social-link:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .footer-bottom { border-top: 1px solid var(--color-border); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 0.8rem; color: var(--color-text-muted); }
+
+    @media (max-width: 1024px) {
+      .story-grid { grid-template-columns: 1fr; gap: 48px; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { display: none; }
+      nav.open { display: flex; flex-direction: column; position: fixed; top: 72px; left: 0; right: 0; background: var(--color-dark-2); border-bottom: 1px solid var(--color-border); padding: 16px 24px; gap: 4px; }
+      .menu-toggle { display: flex; }
+      .header-phone { font-size: 0.8rem; padding: 8px 14px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html"><img src="logo.webp" alt="Autogek Canarias" class="logo" /></a>
+      <nav id="main-nav">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="nosotros.html" class="active">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <a href="tel:+34608875066" class="header-phone">608 87 50 66</a>
+      <button class="menu-toggle" id="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="page-label">Quiénes somos</span>
+      <h1 class="page-title">SOBRE<br />AUTOGEK</h1>
+      <p class="page-sub">Un taller nacido en el sur de Tenerife con una misión clara: cuidar tu coche como si fuera el nuestro.</p>
+    </div>
+  </div>
+
+  <!-- HISTORIA -->
+  <section class="story">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-text">
+          <span class="section-label">Nuestra historia</span>
+          <h2 class="section-title">MECÁNICA CON ALMA CANARIA</h2>
+          <p>Autogek Canarias nació con una idea sencilla: ofrecer en el sur de Tenerife un servicio mecánico que fuera tan rápido como honesto. Un taller donde el cliente no tuviera que preocuparse por sorpresas en la factura ni por esperar días para una reparación.</p>
+          <p>Desde el primer día apostamos por la mecánica rápida sin cita previa, por la comunicación cercana y por explicar siempre qué le pasa al coche y por qué. Ese compromiso con la transparencia nos ha convertido en el taller de referencia para cientos de conductores del sur de la isla.</p>
+          <div class="story-highlight">
+            <p>"Cuidamos tu coche como si fuera nuestro."</p>
+          </div>
+        </div>
+        <div class="story-visual">
+          <div class="story-stat">
+            <div class="story-stat-num">5★</div>
+            <div class="story-stat-label">Valoración media en Google</div>
+          </div>
+          <div class="story-divider"></div>
+          <div class="story-stat">
+            <div class="story-stat-num">0€</div>
+            <div class="story-stat-label">Coste del presupuesto</div>
+          </div>
+          <div class="story-divider"></div>
+          <div class="story-stat">
+            <div class="story-stat-num">SUR</div>
+            <div class="story-stat-label">Tenerife, Guargacho</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  <section class="values">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:56px;">
+        <span class="section-label">Nuestros valores</span>
+        <h2 class="section-title">LO QUE NOS DEFINE</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">⚡</div>
+          <h3>Rapidez sin atajos</h3>
+          <p>Somos rápidos porque estamos organizados y preparados, no porque saltemos pasos. Cada reparación se hace bien desde la primera vez.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h3>Honestidad ante todo</h3>
+          <p>Te decimos exactamente qué necesita tu coche, sin añadir trabajos innecesarios. El presupuesto es el precio final.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">💬</div>
+          <h3>Comunicación constante</h3>
+          <p>Te mantenemos informado en todo momento. Sabrás qué estamos haciendo, cuándo estará listo y cuánto va a costar antes de que lo hagamos.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🔧</div>
+          <h3>Técnica profesional</h3>
+          <p>Usamos equipos de diagnosis actualizados y trabajamos con piezas de calidad. La tecnología al servicio de tu tranquilidad.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🏝️</div>
+          <h3>Trato local y cercano</h3>
+          <p>Somos un taller del sur de Tenerife para la gente del sur de Tenerife. Conocemos a nuestros clientes y ellos nos conocen a nosotros.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🚗</div>
+          <h3>Todos los vehículos</h3>
+          <p>Desde el utilitario del día a día hasta vehículos de alta gama. Tenemos la experiencia para cuidar cualquier coche.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMESA -->
+  <section class="promise">
+    <div class="container">
+      <div class="promise-inner">
+        <span class="section-label">Nuestra promesa</span>
+        <h2 class="section-title">POR QUÉ VUELVEN NUESTROS CLIENTES</h2>
+        <p>En Autogek Canarias creemos que un taller mecánico debería ser un lugar donde confíes, no donde te preocupes. Por eso trabajamos cada día para que esa confianza se gane con hechos: con rapidez, con honestidad y con resultados.</p>
+        <p>Nuestros clientes vuelven porque saben que van a recibir el mismo trato profesional y cercano de siempre. Y nos recomiendan porque esa experiencia merece ser compartida.</p>
+        <div class="promise-quote">
+          "Súper eficientes, con una comunicación cercana, constante y transparente. Si necesitas un taller en Tenerife sur, no busques más."<br />
+          <small style="font-family: var(--font-body); font-size: 0.85rem; color: var(--color-text-muted); font-style: normal; margin-top: 12px; display: block;">— Pablo Quintero, cliente</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-section">
+    <div class="container">
+      <h2>¿LISTO PARA CONOCERNOS?</h2>
+      <p>Visítanos en Guargacho o llámanos. No necesitas cita previa.</p>
+      <a href="contacto.html" class="btn-white">Cómo llegar</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="logo.webp" alt="Autogek Canarias" class="footer-logo" />
+          <p>Tu taller mecánico de confianza en el sur de Tenerife. Mecánica rápida con honestidad y transparencia.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/profile.php?id=100094614020138" target="_blank" rel="noopener" class="social-link">f</a>
+            <a href="https://www.instagram.com/tallerautogek/" target="_blank" rel="noopener" class="social-link">ig</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="servicios.html">Mecánica rápida</a></li>
+            <li><a href="servicios.html">Diagnosis electrónica</a></li>
+            <li><a href="servicios.html">Revisión pre-ITV</a></li>
+            <li><a href="servicios.html">Frenos y neumáticos</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <p class="footer-contact-item">📍 TF-652, 84, 38632 Guargacho, Tenerife</p>
+          <p class="footer-contact-item">📞 <a href="tel:+34608875066">608 87 50 66</a></p>
+          <p class="footer-contact-item">✉️ <a href="mailto:Tallerautogekcanarias@gmail.com">Tallerautogekcanarias@gmail.com</a></p>
+          <p class="footer-contact-item">🕐 Lun–Vie: 08:00 – 17:00</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Autogek Canarias · Todos los derechos reservados</p>
+        <p>Guargacho, Sur de Tenerife</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('main-nav');
+    toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  </script>
+</body>
+</html>
