@@ -130,6 +130,17 @@
       overflow: hidden;
     }
 
+    /* Móvil: scroll natural, sin sticky */
+    @media (max-width: 768px) {
+      .scroll-video-trigger {
+        height: 100vh;
+      }
+      .hero {
+        position: relative;
+        top: auto;
+      }
+    }
+
     .hero-bg {
       position: absolute;
       inset: 0;
@@ -926,15 +937,33 @@
     (function () {
       const video = document.getElementById('scroll-video');
       const trigger = document.querySelector('.scroll-video-trigger');
-      if (!video || !trigger) return;
+      const heroEl = document.querySelector('.hero');
+      if (!video || !trigger || !heroEl) return;
 
       let ticking = false;
 
+      function isMobile() {
+        return window.innerWidth <= 768;
+      }
+
       function scrubVideo() {
-        const rect = trigger.getBoundingClientRect();
-        const scrollable = trigger.offsetHeight - window.innerHeight;
-        const scrolled = Math.max(0, -rect.top);
-        const progress = Math.min(scrolled / scrollable, 1);
+        let progress;
+
+        if (isMobile()) {
+          // Móvil: la página scrollea con normalidad.
+          // Mapeamos cuánto del hero ha salido por arriba del viewport.
+          const rect = heroEl.getBoundingClientRect();
+          const scrolled = Math.max(0, -rect.top);
+          // El vídeo completa al scrollear la altura del propio hero
+          progress = Math.min(scrolled / heroEl.offsetHeight, 1);
+        } else {
+          // Desktop: hero sticky dentro del wrapper de 300vh
+          const rect = trigger.getBoundingClientRect();
+          const scrollable = trigger.offsetHeight - window.innerHeight;
+          const scrolled = Math.max(0, -rect.top);
+          progress = Math.min(scrolled / scrollable, 1);
+        }
+
         if (video.readyState >= 2) {
           video.currentTime = progress * video.duration;
         }
